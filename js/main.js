@@ -210,7 +210,7 @@
   }
 
   /* ---------- 창과 링크 ---------- */
-  // 창을 옛 게임 화면처럼 몇 칸씩 끊어서 접고 폅니다. 접히는 끝에는 노란 줄이 따라갑니다.
+  // 창을 부드럽게 접고 폅니다. 접히는 끝에는 노란 줄이 따라갑니다.
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   function fold(node, folded) {
     var body = node.lastChild;
@@ -225,7 +225,7 @@
     var start = from ? Object.assign({}, open, { height: from + "px" }) : shut;
 
     node.classList.add("folding");
-    var moving = body.moving = body.animate([start, folded ? shut : open], { duration: 240, easing: "steps(6, jump-end)", fill: "forwards" });
+    var moving = body.moving = body.animate([start, folded ? shut : open], { duration: 320, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" });
     moving.onfinish = function () {
       node.classList.remove("folding");
       node.classList.toggle("folded", folded);
@@ -293,7 +293,7 @@
     for (var i = 0; i < 8; i++) handles.push(el("i"));
     return [
       el("p", { class: "giant", "aria-hidden": "true" }, "PORTFOLIO"),
-      el("div", { class: "select" }, el("h1", null, "OH GISEOK"), el("p", null, "GAME CLIENT PROGRAMMER"), handles),
+      el("div", { class: "select" }, el("h1", null, "OH GISEOK"), el("p", null, "GAME DEVELOPER"), handles),
       coin(3, 14, 60, 0), coin(16, 66, 40, .9), coin(81, 62, 40, .4), coin(93, 10, 60, 1.5)
     ];
   }

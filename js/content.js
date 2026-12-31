@@ -4,7 +4,7 @@
 window.SITE = {
   profile: {
     name: { ko: "오기석", en: "OH GISEOK", ja: "オ・ギソク" },
-    role: { ko: "게임 클라이언트 프로그래머", en: "Game Client Programmer", ja: "ゲームクライアントプログラマー" },
+    role: { ko: "게임 개발자", en: "Game Developer", ja: "ゲーム開発者" },
     email: "oh42gs@gmail.com",
     photo: "img/profile.jpg", // 소개에 나오는 사진
     github: "https://github.com/Thispring",
