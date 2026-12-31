@@ -127,6 +127,62 @@
   }
   var sheet = coinSheet();
 
+  // 습득 스프라이트: 32×32 프레임 10장. 동전이 번쩍 → 큰 별 → 조각이 퍼지며 +100 이 떠오릅니다.
+  var GLYPHS = {
+    "+": ["...", ".#.", "###", ".#.", "..."],
+    "1": [".#.", "##.", ".#.", ".#.", "###"],
+    "0": ["###", "#.#", "#.#", "#.#", "###"]
+  };
+  function pickupSheet() {
+    var size = 32, count = 10, mid = 16;
+    var canvas = document.createElement("canvas");
+    canvas.width = size * count;
+    canvas.height = size;
+    var g = canvas.getContext("2d");
+    function dot(n, x, y, color) { g.fillStyle = color; g.fillRect(n * size + x, y, 1, 1); }
+
+    // 0번: 하얗게 번쩍이는 동전 (16×16 을 가운데에)
+    COIN.forEach(function (row, y) {
+      row.split("").forEach(function (c, x) { if (c !== ".") dot(0, x + 8, y + 8, c === "o" ? "#fff7a8" : "#ffffff"); });
+    });
+
+    // 1번: 네 갈래 큰 별
+    for (var d = 0; d <= 11; d++) {
+      var wide = d < 3 ? 2 : d < 6 ? 1 : 0;
+      for (var w = -wide; w <= wide; w++) {
+        [[d, w], [-d, w], [w, d], [w, -d]].forEach(function (p) { dot(1, mid + p[0], mid + p[1], d < 6 ? "#ffffff" : "#ffe500"); });
+      }
+    }
+
+    // 2~6번: 여덟 방향으로 퍼지는 조각 [거리, 크기]
+    [[7, 2], [10, 2], [12, 1], [13, 1], [14, 0]].forEach(function (s, i) {
+      var r = s[0], q = Math.round(r * .7);
+      [[r, 0], [-r, 0], [0, r], [0, -r], [q, q], [-q, q], [q, -q], [-q, -q]].forEach(function (p) {
+        var x = mid + p[0], y = mid + p[1];
+        for (var k = 1; k <= s[1]; k++) {
+          [[k, 0], [-k, 0], [0, k], [0, -k]].forEach(function (a) { dot(i + 2, x + a[0], y + a[1], "#ffe500"); });
+        }
+        dot(i + 2, x, y, "#ffffff");
+      });
+    });
+
+    // 2~9번: 위로 떠오르는 +100 (어두운 테두리를 먼저 그립니다)
+    [15, 12, 10, 8, 6, 5, 4, 4].forEach(function (top, i) {
+      var pixels = [];
+      "+100".split("").forEach(function (ch, at) {
+        GLYPHS[ch].forEach(function (row, y) {
+          row.split("").forEach(function (c, x) { if (c === "#") pixels.push([9 + at * 4 + x, top + y]); });
+        });
+      });
+      pixels.forEach(function (p) {
+        for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) dot(i + 2, p[0] + dx, p[1] + dy, "#141318");
+      });
+      pixels.forEach(function (p) { dot(i + 2, p[0], p[1], i < 2 ? "#ffffff" : "#ffe500"); });
+    });
+    return canvas.toDataURL();
+  }
+  var pickup = pickupSheet();
+
   // size 는 20의 배수로 줘야 픽셀이 고르게 보입니다.
   function coin(x, y, size, delay) {
     var sprite = el("span", { class: "sprite" });
@@ -138,8 +194,13 @@
     var b = el("button", { type: "button", class: "coin", tabindex: "-1", "aria-hidden": "true",
       style: "left:" + x + "%;top:" + y + "%;width:" + size + "px;animation-delay:-" + delay + "s" }, sprite);
     b.addEventListener("click", function () {
+      if (b.classList.contains("got")) return;
       points += 100; save("points", points); score();
+      var effect = el("span", { class: "pickup" });
+      effect.style.backgroundImage = "url(" + pickup + ")";
       b.classList.add("got");
+      b.appendChild(effect);
+      setTimeout(function () { effect.remove(); }, 800);
       setTimeout(function () { b.classList.remove("got"); }, 2500);
     });
     return b;

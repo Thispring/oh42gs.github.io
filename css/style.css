@@ -58,9 +58,13 @@ body[data-page="project"] .giant { font-size: clamp(56px, 10vw, 120px); }
 body[data-page="project"] .select { margin-top: 60px; }
 
 /* 동전 */
+.banner { overflow-x: clip; } /* 습득 효과가 화면 밖으로 가로 스크롤을 만들지 않게 */
 .coin { position: absolute; z-index: 1; padding: 0; background: none; border: 0; cursor: pointer; animation: float 3.2s ease-in-out infinite; }
 .coin .sprite { display: block; width: 100%; aspect-ratio: 1; background-repeat: no-repeat; image-rendering: pixelated; animation-name: glint; animation-iteration-count: infinite; }
-.coin.got { visibility: hidden; }
+.coin.got { pointer-events: none; cursor: default; animation-play-state: paused; }
+.coin.got .sprite { visibility: hidden; }
+/* 습득 효과: 동전(20칸)보다 큰 32칸 프레임이라 160% 크기로 가운데에 겹칩니다. */
+.coin .pickup { position: absolute; left: -30%; top: -30%; width: 160%; aspect-ratio: 1; background-repeat: no-repeat; background-size: 1000% 100%; image-rendering: pixelated; animation: glint .8s steps(10, jump-none) both; }
 @keyframes float { 50% { translate: 0 -12px; } }
 @keyframes glint { from { background-position: 0 0; } to { background-position: 100% 0; } }
 
@@ -184,6 +188,7 @@ footer { text-align: center; padding-top: 40px; font: 12px var(--pixel); color: 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .coin, .coin .sprite, .blink { animation: none; }
+  .coin .pickup { animation: none; background-position: 100% 0; }
   .card { transition: none; }
 }
 #hearts rect { fill: var(--heart) !important; }

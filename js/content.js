@@ -14,8 +14,8 @@ window.SITE = {
       en: "I’m Oh Giseok, a developer who learns from the past to create something new.", ja: "温故知新の姿勢で歩み続ける開発者、オ・ギソクです。"
     },
     intro: {
-      ko: "새로운 기술 역시 과거의 기술과 경험을 토대로 발전한다는 점을 생각하며, 기술의 동작 원리와 트레이드 오프를 이해하는 것을 중요하게 여기고 있습니다. 이를 바탕으로 상황에 맞는 기술을 선택하고, 문제를 해결할 수 있는 게임 클라이언트 프로그래머를 목표로 하고 있습니다.",
-      en: "New technology grows out of earlier technology and experience, so I care about how things work and what each choice trades off. My goal is to be a game client programmer who picks the right tool for the situation and solves the problem.", ja: "新しい技術も、過去の技術と経験を土台に発展するものだと考え、技術の動作原理とトレードオフを理解することを大切にしています。それをもとに状況に合った技術を選び、問題を解決できるゲームクライアントプログラマーを目指しています。"
+      ko: "새로운 기술을 단순히 사용하는 것보다 그 기술이 만들어진 배경과 동작 원리를 이해하는 것을 중요하게 생각합니다. 기술의 장단점과 트레이드 오프를 고민하며 상황에 맞는 방법을 선택하고, 이를 통해 문제를 해결하는 게임 개발자로 성장하고 있습니다.",
+      en: "I believe that understanding why a new technology was created and how it works matters more than simply using it. I weigh its strengths, weaknesses and trade-offs, choose the approach that fits the situation, and am growing into a game developer who solves problems that way.", ja: "新しい技術をただ使うことよりも、その技術が生まれた背景と仕組みを理解することを大切にしています。技術の長所と短所、トレードオフを考えながら状況に合った方法を選び、それを通じて問題を解決するゲーム開発者へと成長し続けています。"
     }
   },
 
