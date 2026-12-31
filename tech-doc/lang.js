@@ -13,13 +13,13 @@
       n.innerHTML = lang !== "ko" && t ? t[lang] : korean[i];
     });
     document.title = lang === "ko" ? koreanTitle : window.I18N.title[lang];
-    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang); });
+    document.querySelectorAll(".lang button[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang); });
     return lang;
   }
 
   function saved() { try { return localStorage.getItem("lang"); } catch (e) { return null; } }
 
-  document.querySelectorAll(".lang button").forEach(function (b) {
+  document.querySelectorAll(".lang button[data-lang]").forEach(function (b) {
     b.addEventListener("click", function () {
       var lang = show(b.dataset.lang);
       try { localStorage.setItem("lang", lang); } catch (e) {}
