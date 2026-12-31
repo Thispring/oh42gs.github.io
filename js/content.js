@@ -6,6 +6,7 @@ window.SITE = {
     name: { ko: "오기석", en: "OH GISEOK", ja: "オ・ギソク" },
     role: { ko: "게임 클라이언트 프로그래머", en: "Game Client Programmer", ja: "ゲームクライアントプログラマー" },
     email: "oh42gs@gmail.com",
+    photo: "img/profile.jpg", // 소개에 나오는 사진
     github: "https://github.com/Thispring",
     now: { ko: "Robo Dream Party 개발 중", en: "Building Robo Dream Party", ja: "Robo Dream Party を開発中" },
     headline: {

@@ -107,8 +107,8 @@ body[data-page="project"] .select { margin-top: 60px; }
 .btn:hover { background: var(--white); }
 
 /* 소개 */
-.hero { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 22px; align-items: start; }
-.me { width: 130px; }
+.hero { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 22px; align-items: start; }
+.me { width: 160px; height: auto; background: #fff; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--yellow); }
 .headline { margin-top: 0; font: 20px/1.6 var(--pixel); }
 
 /* 프로젝트 카드 */
@@ -178,7 +178,8 @@ footer { text-align: center; padding-top: 40px; font: 12px var(--pixel); color: 
   #sidebar #status, #sidebar #toolbox { display: none; }
   #sidebar .menu { grid-template-columns: repeat(2, 1fr); }
   .hero, .award { grid-template-columns: minmax(0, 1fr); }
-  .me, .award .art { width: 96px; }
+  .me { width: 140px; }
+  .award .art { width: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -30,22 +30,6 @@
   var COLORS = { k: "#141318", y: "var(--yellow)", d: "#d9ac00", h: "#fff7a8", o: "#7d6a10", w: "#f4f4ef", g: "#9a9aa2", p: "#9a94ff" };
   var ART = {
     heart: [".yy.yy.", "yyyyyyy", "yyyyyyy", ".yyyyy.", "..yyy..", "...y..."],
-    robot: [
-      ".......yy.......",
-      ".......kk.......",
-      "....kkkkkkkk....",
-      "...kwwwwwwwwk...",
-      "..kkwwyywyywkk..",
-      "..kkwwyywyywkk..",
-      "...kwwwwwwwwk...",
-      "....kkkkkkkk....",
-      "......kkkk......",
-      "...kkyyyyyykk...",
-      "..kk.yywwyy.kk..",
-      ".....yyyyyy.....",
-      ".....kk..kk.....",
-      "....kkk..kkk...."
-    ],
     trophy: [
       "..kkkkkkkkkkkk..",
       "kkkyhyyyyyyydkkk",
@@ -250,7 +234,7 @@
     var p = S.profile;
     return [
       win("about", ui("about"), "grey", el("div", { class: "hero" },
-        art("robot", "me"),
+        el("img", { class: "me", src: S.profile.photo, alt: t(p.name), width: 520, height: 669 }),
         el("div", null,
           el("p", { class: "headline" }, t(p.headline)),
           el("p", null, t(p.intro)),
