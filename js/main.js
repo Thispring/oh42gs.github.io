@@ -118,15 +118,14 @@
   }
 
   /* ---------- 창과 링크 ---------- */
-  // id가 있는 창은 ✕ 로 접고 + 로 다시 펼칩니다. 프로젝트 카드(id 없음)에는 버튼이 없습니다.
+  // id가 있는 창은 ∨ 를 눌러 접고, ∧ 로 다시 펼칩니다. 프로젝트 카드(id 없음)에는 버튼이 없습니다.
   function win(id, title, tone, body) {
-    var toggle = id ? el("button", { type: "button", class: "x", "aria-expanded": "true", "aria-label": title }, "✕") : null;
+    var toggle = id ? el("button", { type: "button", class: "x", "aria-expanded": "true", "aria-label": title }) : null;
     var node = el("section", { class: "win " + tone, id: id },
       el("header", null, el("h2", null, title), toggle),
       el("div", { class: "win-body" }, body));
     if (toggle) toggle.addEventListener("click", function () {
       var folded = node.classList.toggle("folded");
-      toggle.textContent = folded ? "+" : "✕";
       toggle.setAttribute("aria-expanded", String(!folded));
     });
     return node;
