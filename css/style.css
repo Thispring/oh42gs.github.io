@@ -116,6 +116,9 @@ body[data-page="project"] .select { margin-top: 60px; }
 .card { display: grid; text-decoration: none; transition: translate .12s, rotate .12s; }
 .card:hover { translate: -4px -5px; rotate: -.8deg; }
 .card .win { box-shadow: 6px 6px 0 #0007; }
+/* 기본은 회색, 마우스를 올리거나 누르면 노란색 */
+.card:hover .win, .card:focus-visible .win, .card:active .win { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.card:hover .win-body, .card:focus-visible .win-body, .card:active .win-body { background: var(--pale); }
 .card .win-body { display: flex; flex-direction: column; padding: 12px; }
 .card p { margin: 3px 0; }
 .card .more { margin-top: auto; padding-top: 8px; font: 12px var(--pixel); }

@@ -213,7 +213,7 @@
     return el("a", { class: "btn", href: url, target: external ? "_blank" : null, rel: external ? "noopener" : null }, label);
   }
 
-  var sections = ["about", "games", "videos", "skills", "awards", "career"];
+  var sections = ["about", "games", "videos", "skills", "awards", "work", "education"];
 
   function banner() {
     var handles = [];
@@ -236,8 +236,18 @@
     ];
   }
 
+  function timeline(type) {
+    var items = S.history.filter(function (h) { return h.type === type; });
+    return el("ul", { class: "timeline" }, items.map(function (h) {
+      return el("li", null,
+        el("p", { class: "meta" }, h.period),
+        el("h3", null, t(h.title)),
+        el("ul", null, t(h.notes).map(function (n) { return el("li", null, n); })));
+    }));
+  }
+
   function home() {
-    var p = S.profile, tones = ["yellow", "white", "grey", "dark"];
+    var p = S.profile;
     return [
       win("about", ui("about"), "grey", el("div", { class: "hero" },
         art("robot", "me"),
@@ -248,7 +258,7 @@
 
       win("games", ui("games"), "dark", el("div", { class: "cards" }, S.projects.map(function (pr, i) {
         return el("a", { class: "card", href: href("project.html?id=" + pr.id) },
-          win(null, "STAGE " + String(S.projects.length - i).padStart(2, "0"), tones[i % 4], [
+          win(null, "STAGE " + String(S.projects.length - i).padStart(2, "0"), "grey", [
             thumb(pr),
             el("h3", null, pr.title),
             el("p", { class: "meta" }, period(pr)),
@@ -274,12 +284,9 @@
           el("p", null, el("a", { href: href("project.html?id=" + a.project) }, t(a.from)))));
       })),
 
-      win("career", ui("career"), "white", el("ul", { class: "timeline" }, S.history.map(function (h) {
-        return el("li", null,
-          el("p", { class: "meta" }, h.period),
-          el("h3", null, t(h.title)),
-          el("ul", null, t(h.notes).map(function (n) { return el("li", null, n); })));
-      })))
+      win("work", ui("work"), "white", timeline("work")),
+
+      win("education", ui("education"), "grey", timeline("edu"))
     ];
   }
 
@@ -318,13 +325,26 @@
   }
 
   var observer = null;
+  function activate(id) {
+    document.querySelectorAll(".menu a").forEach(function (a) { a.classList.toggle("active", a.dataset.section === id); });
+  }
+
+  // 맨 아래의 경력·학력 칸은 화면 위쪽까지 올라오지 못하므로, 끝까지 내렸을 때 따로 표시합니다.
+  function atBottom() {
+    if (page !== "home" || innerHeight + scrollY < document.documentElement.scrollHeight - 2) return;
+    activate(location.hash === "#work" ? "work" : "education");
+  }
+  function checkBottom() { setTimeout(atBottom, 100); }
+  window.addEventListener("scroll", checkBottom, { passive: true });
+  window.addEventListener("hashchange", checkBottom);
+
   function watch() {
     if (observer) observer.disconnect();
     if (page !== "home" || !("IntersectionObserver" in window)) return;
     observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        document.querySelectorAll(".menu a").forEach(function (a) { a.classList.toggle("active", a.dataset.section === entry.target.id); });
+        activate(entry.target.id);
       });
     }, { rootMargin: "-20% 0px -70% 0px" });
     sections.forEach(function (id) { observer.observe(document.getElementById(id)); });
@@ -362,6 +382,9 @@
       render();
     });
   });
+
+  // iOS Safari는 touchstart 처리기가 있어야 누르는 동안 :active 색을 보여 줍니다.
+  document.addEventListener("touchstart", function () {}, { passive: true });
 
   score();
   render();

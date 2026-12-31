@@ -10,7 +10,7 @@ window.SITE = {
     now: { ko: "Robo Dream Party 개발 중", en: "Building Robo Dream Party", ja: "Robo Dream Party を開発中" },
     headline: {
       ko: "법고창신의 자세로 나아가는 개발자, 오기석입니다.",
-      en: "A developer who builds the new on a solid understanding of the old.", ja: "温故知新の姿勢で歩み続ける開発者、オ・ギソクです。"
+      en: "I’m Oh Giseok, a developer who learns from the past to create something new.", ja: "温故知新の姿勢で歩み続ける開発者、オ・ギソクです。"
     },
     intro: {
       ko: "새로운 기술 역시 과거의 기술과 경험을 토대로 발전한다는 점을 생각하며, 기술의 동작 원리와 트레이드 오프를 이해하는 것을 중요하게 여기고 있습니다. 이를 바탕으로 상황에 맞는 기술을 선택하고, 문제를 해결할 수 있는 게임 클라이언트 프로그래머를 목표로 하고 있습니다.",
@@ -25,6 +25,8 @@ window.SITE = {
     skills: { ko: "기술 사항", en: "Skills", ja: "技術" },
     awards: { ko: "수상 경력", en: "Awards", ja: "受賞歴" },
     career: { ko: "학력 · 경력", en: "Education & Work", ja: "学歴・職歴" },
+    work: { ko: "경력", en: "Work", ja: "職歴" },
+    education: { ko: "학력", en: "Education", ja: "学歴" },
     menu: { ko: "메뉴", en: "Menu", ja: "メニュー" },
     status: { ko: "상태", en: "Status", ja: "ステータス" },
     tools: { ko: "사용 기술", en: "Toolbox", ja: "使用技術" },
@@ -501,12 +503,13 @@ window.SITE = {
       from: { ko: "제1회 NC AI ‘VARCO 3D’를 활용한 게임 제작 공모전", en: "1st NC AI ‘VARCO 3D’ Game Development Contest", ja: "第1回 NC AI「VARCO 3D」を活用したゲーム制作コンテスト" }, project: "signal-zero" }
   ],
 
+  // type: "work"는 경력, "edu"는 학력 칸에 나옵니다.
   history: [
-    { period: "2018 ~ 2025", title: { ko: "공주대학교 디자인 학사", en: "Kongju National University, BA in Design", ja: "公州大学校（韓国） デザイン学士" },
-      notes: { ko: ["본전공: 게임디자인", "복수전공: 영상", "학점: 3.24 / 4.5"], en: ["Major: Game Design", "Double major: Video", "GPA: 3.24 / 4.5"], ja: ["主専攻：ゲームデザイン", "複数専攻：映像", "GPA：3.24 / 4.5"] } },
-    { period: "2022.07 ~ 2024.12", title: { ko: "탑텐 · 스태프, 단기 AR", en: "TOPTEN · Store staff (part-time)", ja: "TOPTEN（衣料品店）· 店舗スタッフ（アルバイト）" },
+    { type: "edu", period: "2018 ~ 2025", title: { ko: "공주대학교 디자인 학사", en: "Kongju National University, BA in Design", ja: "公州大学校（韓国） デザイン学士" },
+      notes: { ko: ["본전공: 게임디자인", "복수전공: 영상학", "학점: 3.24 / 4.5"], en: ["Major: Game Design", "Double major: Visual Studies", "GPA: 3.24 / 4.5"], ja: ["主専攻：ゲームデザイン", "複数専攻：映像学", "GPA：3.24 / 4.5"] } },
+    { type: "work", period: "2022.07 ~ 2024.12", title: { ko: "탑텐 · 스태프, 단기 AR", en: "TOPTEN · Store staff (part-time)", ja: "TOPTEN（衣料品店）· 店舗スタッフ（アルバイト）" },
       notes: { ko: ["고객응대, POS 계산, 상품 진열, 재고 정리 및 계획", "도급업체 주식회사 아리오 소속"], en: ["Customer service, POS, merchandising and stock planning", "Employed through the contractor Ario"], ja: ["接客、レジ業務（POS）、商品陳列、在庫の整理と計画", "請負会社アリオに所属"] } },
-    { period: "2015 ~ 2018", title: { ko: "천안월봉고등학교", en: "Cheonan Wolbong High School", ja: "天安ウォルボン高等学校（韓国）" },
+    { type: "edu", period: "2015 ~ 2018", title: { ko: "천안월봉고등학교", en: "Cheonan Wolbong High School", ja: "天安ウォルボン高等学校（韓国）" },
       notes: { ko: ["일반계 이과 졸업"], en: ["General high school, science track"], ja: ["普通科（理系）卒業"] } }
   ]
 };
