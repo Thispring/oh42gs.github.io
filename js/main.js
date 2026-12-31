@@ -299,7 +299,8 @@
         el("div", null,
           el("p", { class: "headline" }, t(p.headline)),
           el("p", null, t(p.intro)),
-          el("div", { class: "buttons" }, btn("✉ " + p.email, "mailto:" + p.email), btn("GitHub ↗", p.github, true))))),
+          el("div", { class: "buttons" }, btn("✉ " + p.email, "mailto:" + p.email), btn("GitHub ↗", p.github, true),
+            btn(ui("techdoc") + " ↗", "tech-doc/index.html?lang=" + lang, true))))),
 
       win("games", ui("games"), "dark", el("div", { class: "cards" }, S.projects.map(function (pr, i) {
         return el("a", { class: "card", href: href("project.html?id=" + pr.id) },

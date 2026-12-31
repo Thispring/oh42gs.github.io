@@ -32,6 +32,7 @@ window.SITE = {
     status: { ko: "상태", en: "Status", ja: "ステータス" },
     tools: { ko: "사용 기술", en: "Toolbox", ja: "使用技術" },
     detail: { ko: "자세히 보기", en: "View details", ja: "詳しく見る" },
+    techdoc: { ko: "기술 문서", en: "Tech document", ja: "技術資料" },
     back: { ko: "프로젝트 목록", en: "All projects", ja: "プロジェクト一覧" },
     period: { ko: "개발 기간", en: "Period", ja: "開発期間" },
     team: { ko: "개발 인원", en: "Team", ja: "開発人数" },
@@ -84,20 +85,20 @@ window.SITE = {
       platform: ["Windows", "macOS", "PC", "MultiPlay"],
       youtube: "l9YqLHXyFzU",
       summary: {
-        ko: "꿈속의 이상한 물리 법칙을 즐기는 2~6인 경쟁 파티 게임",
-        en: "A 2–6 player party game where dream physics behaves strangely", ja: "夢の中の不思議な物理法則を楽しむ、2〜6人の対戦パーティーゲーム"
+        ko: "꿈속의 이상한 물리 법칙을 즐기는 2~8인 경쟁 파티 게임",
+        en: "A 2–8 player party game where dream physics behaves strangely", ja: "夢の中の不思議な物理法則を楽しむ、2〜8人の対戦パーティーゲーム"
       },
       overview: {
         ko: [
-          "Unreal Engine 5로 개발 중인 2~6인 동시 경쟁 파티 게임입니다. 로봇이 꾸는 꿈속 세계라는 세계관을 바탕으로, 캐릭터와 오브젝트가 예측 불가능하고 과장된 물리 반응을 보이는 것을 핵심 재미로 삼았습니다.",
+          "Unreal Engine 5로 개발 중인 2~8인 동시 경쟁 파티 게임입니다. 로봇이 꾸는 꿈속 세계라는 세계관을 바탕으로, 캐릭터와 오브젝트가 예측 불가능하고 과장된 물리 반응을 보이는 것을 핵심 재미로 삼았습니다.",
           "최후의 1인 모드: 끝까지 살아남는 단 한 명이 승리합니다.",
           "2인 팀 탈출 모드: 2명씩 팀을 이루어 가장 먼저 탈출하는 팀이 승리합니다."
         ],
         en: [
-          "A 2–6 player competitive party game in Unreal Engine 5, set inside a robot's dream. The core fun is the exaggerated, unpredictable physics of characters and objects.",
+          "A 2–8 player competitive party game in Unreal Engine 5, set inside a robot's dream. The core fun is the exaggerated, unpredictable physics of characters and objects.",
           "Last One Standing: the only survivor wins.",
           "Team Escape: teams of two race to get out first."
-        ], ja: ["Unreal Engine 5 で開発中の、2〜6人が同時に競い合うパーティーゲームです。ロボットが見る夢の世界を舞台に、キャラクターやオブジェクトが予測できない大げさな物理反応を見せることを、面白さの中心にしています。", "最後の1人モード：最後まで生き残った1人が勝ちです。", "2人チーム脱出モード：2人1組で、最初に脱出したチームが勝ちです。"]
+        ], ja: ["Unreal Engine 5 で開発中の、2〜8人が同時に競い合うパーティーゲームです。ロボットが見る夢の世界を舞台に、キャラクターやオブジェクトが予測できない大げさな物理反応を見せることを、面白さの中心にしています。", "最後の1人モード：最後まで生き残った1人が勝ちです。", "2人チーム脱出モード：2人1組で、最初に脱出したチームが勝ちです。"]
       },
       role: {
         ko: "전체 기획, 멀티플레이 구현, 플레이어 컴포넌트 시스템 설계를 담당했습니다.",
