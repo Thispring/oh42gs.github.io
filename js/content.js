@@ -33,6 +33,9 @@ window.SITE = {
     tools: { ko: "사용 기술", en: "Toolbox", ja: "使用技術" },
     detail: { ko: "자세히 보기", en: "View details", ja: "詳しく見る" },
     techdoc: { ko: "기술 문서", en: "Tech document", ja: "技術資料" },
+    production: { ko: "제작 기간", en: "Production", ja: "制作期間" },
+    aboutWork: { ko: "작품 설명", en: "About the work", ja: "作品概要" },
+    finalVideo: { ko: "완성 영상", en: "Final video", ja: "完成映像" },
     back: { ko: "프로젝트 목록", en: "All projects", ja: "プロジェクト一覧" },
     period: { ko: "개발 기간", en: "Period", ja: "開発期間" },
     team: { ko: "개발 인원", en: "Team", ja: "開発人数" },
@@ -470,8 +473,95 @@ window.SITE = {
     }
   ],
 
+  // 영상 작업물. 이미지는 img/<id>/ 에 cover.jpg 와 문서 쪽 이미지를 두고, sections 의 pages 에 이름을 적습니다.
   videos: [
-    { title: { ko: "다큐멘터리 워크숍", en: "Documentary Workshop", ja: "ドキュメンタリー・ワークショップ" }, youtube: "jZq-6DWQPPc" }
+    {
+      id: "data-back",
+      title: { ko: "다큐멘터리 워크숍", en: "Documentary Workshop", ja: "ドキュメンタリー・ワークショップ" },
+      start: "2024.09",
+      end: "2024.12",
+      summary: {
+        ko: "「데이터백」 · 어머니의 필름카메라로 부모님의 옛 사진을 재현하며 필름이 주는 감정을 따라가는 다큐멘터리",
+        en: "“Data Back” · recreating my parents’ old photos with my mother’s film camera, in search of what film makes us feel",
+        ja: "「データバック」· 母のフィルムカメラで両親の昔の写真を再現し、フィルムがくれる感情を追うドキュメンタリー"
+      },
+      tags: { ko: ["다큐멘터리", "필름사진", "HD"], en: ["Documentary", "Film photography", "HD"], ja: ["ドキュメンタリー", "フィルム写真", "HD"] },
+      facts: [
+        [{ ko: "작품명", en: "Title", ja: "作品名" }, { ko: "데이터백 (Data Back)", en: "Data Back", ja: "データバック（Data Back）" }],
+        [{ ko: "제작 인원", en: "Crew", ja: "制作人数" }, { ko: "1명 · 연출, 촬영, 작가, 편집", en: "Solo · Directing, camera, writing, editing", ja: "1人 · 演出、撮影、構成、編集" }],
+        [{ ko: "장르", en: "Genre", ja: "ジャンル" }, { ko: "휴먼, 역사", en: "Human interest, history", ja: "ヒューマン、歴史" }],
+        [{ ko: "길이 · 포맷", en: "Length · Format", ja: "長さ · フォーマット" }, { ko: "약 11분 · HD", en: "About 11 min · HD", ja: "約11分 · HD" }]
+      ],
+      overview: {
+        ko: ["장롱에서 발견한 어머니의 필름카메라로, 부모님의 옛 사진을 지금 다시 찍는 재현 사진 프로젝트를 담았습니다.",
+          "사진을 쉽게 찍고 바로 확인하는 시대에도 필름을 찾는 사람들이 있는 이유, 필름만이 줄 수 있는 감정이 무엇인지 알아보고자 했습니다.",
+          "제목 ‘데이터백’은 필름에 날짜를 새기는 장치의 이름입니다."],
+        en: ["The film follows a project to retake my parents’ old photos today, using my mother’s film camera that I found in a wardrobe.",
+          "Photos are now easy to take and check at once, yet people still look for film. I wanted to find out why, and what feeling only film can give.",
+          "“Data back” is the name of the device that stamps the date onto film."],
+        ja: ["タンスで見つけた母のフィルムカメラで、両親の昔の写真を今もう一度撮る「再現写真」プロジェクトを記録しました。",
+          "写真を手軽に撮ってすぐ確認できる時代にもフィルムを求める人がいる理由と、フィルムだけがくれる感情を知りたいと考えました。",
+          "題名の「データバック」は、フィルムに日付を写し込む装置の名前です。"]
+      },
+      youtube: "jZq-6DWQPPc",
+      sections: [
+        {
+          title: { ko: "기획안", en: "Proposal", ja: "企画書" },
+          text: {
+            ko: ["주제는 ‘현대사회에서 필름이라는 아날로그 물건이 줄 수 있는 추억’입니다.",
+              "사진 수업을 들은 뒤 집에서 어머니의 필름카메라와 수많은 네거티브 필름을 발견한 것이 출발점이었습니다.",
+              "궁금증 → 추억 회상 → 집과 독립기념관에서의 재촬영 → 소감 인터뷰 순서로 구성했습니다."],
+            en: ["The theme: the memories that an analog object like film can give in modern life.",
+              "It started when, after taking a photography class, I found my mother’s film camera and many negatives at home.",
+              "The structure runs from curiosity to looking back, then retaking the photos at home and at the Independence Hall of Korea, and closing interviews.",
+              "The documents are in Korean."],
+            ja: ["テーマは「現代社会で、フィルムというアナログの物がくれる思い出」です。",
+              "写真の授業を受けた後、家で母のフィルムカメラとたくさんのネガフィルムを見つけたことが出発点でした。",
+              "疑問 → 思い出の回想 → 自宅と独立記念館での再撮影 → 感想インタビューの順に構成しました。",
+              "資料は韓国語です。"]
+          },
+          pages: ["plan-01", "plan-02", "plan-03"]
+        },
+        {
+          title: { ko: "리서치 자료", en: "Research", ja: "リサーチ資料" },
+          text: {
+            ko: ["필름 사진과 디지털카메라의 원리, 디지털카메라 등장 이후의 사진 문화 변화를 조사했습니다.",
+              "콤팩트 카메라와 데이터백, 재현 사진 사례(Young Me, Now Me)를 출처와 함께 정리했습니다."],
+            en: ["I researched how film and digital cameras work, and how photo culture changed after digital cameras arrived.",
+              "I also summarised compact cameras, data backs and an earlier photo-recreation project (Young Me, Now Me), with sources."],
+            ja: ["フィルム写真とデジタルカメラの仕組み、デジタルカメラ登場後の写真文化の変化を調べました。",
+              "コンパクトカメラとデータバック、再現写真の事例（Young Me, Now Me）を出典とともに整理しました。"]
+          },
+          pages: ["research-01", "research-02", "research-03", "research-04"]
+        },
+        {
+          title: { ko: "제작 일정표", en: "Production schedule", ja: "制作スケジュール" },
+          text: {
+            ko: ["2024년 9월 기획회의부터 장비 점검, 로케이션 답사, 촬영, 가편집과 종합편집, 12월 시사 준비까지의 일정입니다.",
+              "촬영 내용과 부모님 인터뷰 기록이 함께 담겨 있으며, 개인정보는 가렸습니다."],
+            en: ["The schedule from the first planning meeting in September 2024 through equipment checks, location scouting, shooting, rough and final edits, to screening preparation in December.",
+              "It also records what was shot and the interviews with my parents. Personal details are covered."],
+            ja: ["2024年9月の企画会議から、機材点検、ロケハン、撮影、仮編集と総合編集、12月の試写準備までの日程です。",
+              "撮影内容と両親へのインタビュー記録も含まれ、個人情報は伏せています。"]
+          },
+          pages: ["schedule-01", "schedule-02", "schedule-03", "schedule-04", "schedule-05", "schedule-06", "schedule-07", "schedule-08"]
+        },
+        {
+          title: { ko: "촬영 · 편집 구성안", en: "Shooting and editing plan", ja: "撮影 · 編集構成案" },
+          text: {
+            ko: ["장면별 길이와 화면, 소리, 내레이션을 정리해 촬영과 편집의 기준으로 삼았습니다."],
+            en: ["Length, picture, sound and narration for each scene, used as the guide for shooting and editing."],
+            ja: ["場面ごとの長さ、映像、音、ナレーションをまとめ、撮影と編集の基準にしました。"]
+          },
+          pages: ["structure-01", "structure-02", "structure-03", "structure-04", "structure-05"]
+        }
+      ],
+      role: {
+        ko: "연출, 촬영, 작가, 편집을 혼자 맡았고 주연으로 직접 출연했습니다.",
+        en: "I directed, shot, wrote and edited it on my own, and appear as the lead.",
+        ja: "演出、撮影、構成、編集を一人で担当し、主演として出演しました。"
+      }
+    }
   ],
 
   skills: [

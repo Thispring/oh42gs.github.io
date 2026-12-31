@@ -155,6 +155,8 @@ body[data-page="project"] .select { margin-top: 60px; }
 .facts dd { margin: 0; }
 .todo { border: 1px dashed currentColor; padding: 12px; text-align: center; opacity: .65; }
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+p + .shots { margin-top: 14px; }
+.shots .zoom { align-self: start; }
 .zoom { display: block; background: var(--ink); border: 2px solid transparent; }
 .zoom:hover, .zoom:focus-visible { border-color: var(--yellow); }
 .zoom img { display: block; width: 100%; height: auto; }

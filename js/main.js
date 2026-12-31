@@ -247,6 +247,9 @@
       table ? el("figure", { class: "table" }, el("table", null, el("tbody", null, table.map(function (row, r) {
         return el("tr", null, row.map(function (cell, c) { return el(r === 0 || c === 0 ? "th" : "td", null, cell); }));
       }))), el("figcaption", null, caption)) : null,
+      sec.pages ? el("div", { class: "shots" }, sec.pages.map(function (name, n) {
+        return zoom(picture(p, name), t(sec.title) + " " + (n + 1));
+      })) : null,
       sec.links ? el("div", { class: "buttons" }, sec.links.map(function (l) { return btn(l.label + " ↗", l.url, true); })) : null
     ]);
   }
@@ -291,6 +294,41 @@
     }));
   }
 
+  function card(item, label, list) {
+    return el("a", { class: "card", href: href("project.html?id=" + item.id) },
+      win(null, label, "grey", [
+        thumb(item),
+        el("h3", null, t(item.title)),
+        el("p", { class: "meta" }, period(item)),
+        el("p", null, t(item.summary)),
+        item.award ? el("p", null, el("span", { class: "ribbon" }, "★ " + t(item.award))) : null,
+        tags(list),
+        el("p", { class: "more" }, ui("detail") + " ▶")
+      ]));
+  }
+
+  function facts(list) {
+    return el("dl", { class: "facts" }, list.map(function (f) { return el("div", null, el("dt", null, f[0]), el("dd", null, f[1])); }));
+  }
+
+  // 영상 작업물의 상세 페이지
+  function work(v) {
+    var name = t(v.title);
+    document.title = name + " · " + t(S.profile.name);
+    return [
+      win("overview", name, "white", [
+        btn("◀ " + ui("back"), href("index.html", "videos")),
+        el("img", { class: "cover", src: picture(v, "cover"), alt: name }),
+        facts([[ui("production"), period(v)]].concat(v.facts.map(function (f) { return [t(f[0]), t(f[1])]; }))),
+        el("h3", null, ui("aboutWork")),
+        t(v.overview).map(function (line) { return el("p", null, line); })
+      ]),
+      win("video", ui("finalVideo"), "dark", embed(v.youtube, name)),
+      v.sections.map(function (sec, i) { return section(v, sec, i); }),
+      win("role", ui("role"), "yellow", el("p", null, t(v.role)))
+    ];
+  }
+
   function home() {
     var p = S.profile;
     return [
@@ -303,21 +341,13 @@
             btn(ui("techdoc") + " ↗", "tech-doc/index.html?lang=" + lang, true))))),
 
       win("games", ui("games"), "dark", el("div", { class: "cards" }, S.projects.map(function (pr, i) {
-        return el("a", { class: "card", href: href("project.html?id=" + pr.id) },
-          win(null, "STAGE " + String(S.projects.length - i).padStart(2, "0"), "grey", [
-            thumb(pr),
-            el("h3", null, pr.title),
-            el("p", { class: "meta" }, period(pr)),
-            el("p", null, t(pr.summary)),
-            pr.award ? el("p", null, el("span", { class: "ribbon" }, "★ " + t(pr.award))) : null,
-            tags(pr.env.filter(function (x) { return x !== "VScode" && x !== "VisualStudio"; })),
-            el("p", { class: "more" }, ui("detail") + " ▶")
-          ]));
+        return card(pr, "STAGE " + String(S.projects.length - i).padStart(2, "0"),
+          pr.env.filter(function (x) { return x !== "VScode" && x !== "VisualStudio"; }));
       }))),
 
-      win("videos", ui("videos"), "white", S.videos.map(function (v) {
-        return el("article", null, el("h3", null, t(v.title)), embed(v.youtube, t(v.title)));
-      })),
+      win("videos", ui("videos"), "dark", el("div", { class: "cards" }, S.videos.map(function (v, i) {
+        return card(v, "TAKE " + String(S.videos.length - i).padStart(2, "0"), t(v.tags));
+      }))),
 
       win("skills", ui("skills"), "dark", el("dl", { class: "skills" }, S.skills.map(function (s) {
         return el("div", null, el("dt", null, t(s.name)), el("dd", null, t(s.text)));
@@ -339,17 +369,19 @@
   function project() {
     var id = query.get("id");
     var p = S.projects.filter(function (x) { return x.id === id; })[0];
+    var v = S.videos.filter(function (x) { return x.id === id; })[0];
+    if (v) return work(v);
     var back = btn("◀ " + ui("back"), href("index.html", "games"));
     if (!p) return [win("missing", "404", "white", [el("p", null, ui("notFound")), back])];
 
     document.title = p.title + " · " + t(S.profile.name);
     var i = S.projects.indexOf(p), prev = S.projects[i - 1], next = S.projects[i + 1];
-    var facts = [["period", period(p)], ["team", t(p.team)], ["env", p.env.join(", ")], ["platform", p.platform.join(", ")]];
+    var info = [[ui("period"), period(p)], [ui("team"), t(p.team)], [ui("env"), p.env.join(", ")], [ui("platform"), p.platform.join(", ")]];
     return [
       win("overview", p.title, "white", [
         back,
         el("img", { class: "cover", src: picture(p, "cover"), alt: p.title }),
-        el("dl", { class: "facts" }, facts.map(function (f) { return el("div", null, el("dt", null, ui(f[0])), el("dd", null, f[1])); })),
+        facts(info),
         el("h3", null, ui("overview")),
         t(p.overview).map(function (line) { return el("p", null, line); }),
         el("div", { class: "buttons" }, p.links.map(function (l) {
