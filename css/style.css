@@ -174,3 +174,7 @@ footer { text-align: center; padding-top: 40px; font: 12px var(--pixel); color: 
 #hearts rect { fill: var(--heart) !important; }
 .tools { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
 @media (max-width: 820px) { .bar > .tools { grid-column: 2; } .brand { font-size: 12px; } }
+
+/* 일본어: 일본어 글꼴을 쓰고, 단어 단위 줄바꿈(keep-all)을 끕니다. */
+html[lang="ja"] { --body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif; }
+html[lang="ja"] body { word-break: normal; line-break: strict; }

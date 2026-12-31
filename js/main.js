@@ -5,7 +5,7 @@
   var page = document.body.dataset.page;
   var query = new URLSearchParams(location.search);
   var lang = query.get("lang") || read("lang") || "ko";
-  if (lang !== "en") lang = "ko";
+  if (lang !== "en" && lang !== "ja") lang = "ko";
   var points = Number(read("points")) || 0, depth = 0;
 
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -133,7 +133,7 @@
   }
   function href(path, hash) {
     var extra = [];
-    if (lang === "en") extra.push("lang=en");
+    if (lang !== "ko") extra.push("lang=" + lang);
     var tail = extra.length ? (path.indexOf("?") > -1 ? "&" : "?") + extra.join("&") : "";
     return path + tail + (hash ? "#" + hash : "");
   }
@@ -292,7 +292,7 @@
       lang = b.dataset.lang;
       save("lang", lang);
       var url = new URL(location.href);
-      if (lang === "en") url.searchParams.set("lang", "en");
+      if (lang !== "ko") url.searchParams.set("lang", lang);
       else url.searchParams.delete("lang");
       history.replaceState(null, "", url);
       query = new URLSearchParams(url.search);
