@@ -29,22 +29,6 @@
   /* ---------- 픽셀 그림 (직접 그림) ---------- */
   var COLORS = { k: "#141318", y: "var(--yellow)", d: "#d9ac00", h: "#fff7a8", o: "#7d6a10", w: "#f4f4ef", g: "#9a9aa2", p: "#9a94ff" };
   var ART = {
-    coin: [
-      "....oooooo....",
-      "..ooyyyyyyoo..",
-      ".oyyhhyyyyyyo.",
-      ".oyhyyddddyyo.",
-      "oyhyyd....ydyo",
-      "oyhyydyyyyydyo",
-      "oyyyydyyyyydyo",
-      "oyyyydyyyyydyo",
-      "oyyyydyyyyydyo",
-      "oyyyyyddddyydo",
-      ".oyyyyyyyyydo.",
-      ".oyyyyyyyyddo.",
-      "..ooddddddoo..",
-      "....oooooo...."
-    ],
     heart: [".yy.yy.", "yyyyyyy", "yyyyyyy", ".yyyyy.", "..yyy..", "...y..."],
     robot: [
       ".......yy.......",
@@ -102,10 +86,73 @@
     return make("http://www.w3.org/2000/svg", "svg", { class: "art " + (cls || ""), viewBox: "0 0 " + w + " " + rows.length, "shape-rendering": "crispEdges", "aria-hidden": "true" }, rects);
   }
 
+  /* ---------- 동전 (16×16, 가운데 별) ---------- */
+  var COIN = [
+    ".....oooooo.....",
+    "...ooyyyyyyoo...",
+    "..oyhhyyyyyyyo..",
+    ".oyhyyyyyyyyydo.",
+    ".ohyyyyooyyyydo.",
+    "oyhyyyyooyyyyydo",
+    "oyhyooooooooyydo",
+    "oyyyyooooooyyydo",
+    "oyyyyyooooyyyydo",
+    "oyyyyooooooyyydo",
+    "oyyyyooyyooyyydo",
+    ".oyyyoyyyyoyydo.",
+    ".oyyyyyyyyyyddo.",
+    "..oyyyyyyyyddo..",
+    "...ooddddddoo...",
+    ".....oooooo....."
+  ];
+
+  // 반짝임 스프라이트: 20×20 프레임을 가로로 이어 붙인 그림 한 장을 만듭니다.
+  // 순서는 가만히 → 빛줄기가 지나감 → 오른쪽 위 별빛 → 왼쪽 아래 별빛.
+  function coinSheet() {
+    var size = 20, pad = 2, frames = [], i;
+    for (i = 0; i < 10; i++) frames.push({});
+    [5, 9, 13, 17, 21].forEach(function (g) { frames.push({ glint: g }); });
+    var a = [16, 3], b = [3, 15];
+    [[[a, 0]], [[a, 1]], [[a, 2]], [[a, 1], [b, 0]], [[b, 1]], [[b, 2]], [[b, 1]]].forEach(function (s) { frames.push({ sparks: s }); });
+
+    var canvas = document.createElement("canvas");
+    canvas.width = size * frames.length;
+    canvas.height = size;
+    var g = canvas.getContext("2d");
+    var fill = { o: "#7d6a10", y: "#ffe500", d: "#d9ac00", h: "#fff7a8" };
+    function dot(n, x, y, color) { g.fillStyle = color; g.fillRect(n * size + x, y, 1, 1); }
+
+    frames.forEach(function (frame, n) {
+      COIN.forEach(function (row, y) {
+        row.split("").forEach(function (c, x) {
+          if (!fill[c]) return;
+          var lit = frame.glint != null && c !== "o" && x + y >= frame.glint && x + y < frame.glint + 4;
+          dot(n, x + pad, y + pad, lit ? "#ffffff" : fill[c]);
+        });
+      });
+      (frame.sparks || []).forEach(function (s) {
+        var cx = s[0][0], cy = s[0][1], r = s[1];
+        dot(n, cx, cy, "#ffffff");
+        for (var k = 1; k <= r; k++) {
+          [[k, 0], [-k, 0], [0, k], [0, -k]].forEach(function (d) { dot(n, cx + d[0], cy + d[1], "#ffffff"); });
+        }
+        if (r === 2) [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (d) { dot(n, cx + d[0], cy + d[1], "#fff7a8"); });
+      });
+    });
+    return { url: canvas.toDataURL(), count: frames.length };
+  }
+  var sheet = coinSheet();
+
+  // size 는 20의 배수로 줘야 픽셀이 고르게 보입니다.
   function coin(x, y, size, delay) {
+    var sprite = el("span", { class: "sprite" });
+    sprite.style.backgroundImage = "url(" + sheet.url + ")";
+    sprite.style.backgroundSize = sheet.count * 100 + "% 100%";
+    sprite.style.animationDuration = sheet.count / 10 + "s";
+    sprite.style.animationTimingFunction = "steps(" + sheet.count + ", jump-none)";
+    sprite.style.animationDelay = "-" + delay + "s";
     var b = el("button", { type: "button", class: "coin", tabindex: "-1", "aria-hidden": "true",
-      style: "left:" + x + "%;top:" + y + "%;width:" + size + "px;animation-delay:-" + delay + "s" }, art("coin"));
-    b.firstChild.style.animationDelay = "-" + delay + "s";
+      style: "left:" + x + "%;top:" + y + "%;width:" + size + "px;animation-delay:-" + delay + "s" }, sprite);
     b.addEventListener("click", function () {
       points += 100; save("points", points); score();
       b.classList.add("got");
@@ -159,7 +206,7 @@
     return [
       el("p", { class: "giant", "aria-hidden": "true" }, "PORTFOLIO"),
       el("div", { class: "select" }, el("h1", null, "OH GISEOK"), el("p", null, "GAME CLIENT PROGRAMMER"), handles),
-      coin(3, 14, 46, 0), coin(16, 66, 30, .9), coin(81, 62, 36, .4), coin(93, 10, 54, 1.3)
+      coin(3, 14, 60, 0), coin(16, 66, 40, .9), coin(81, 62, 40, .4), coin(93, 10, 60, 1.5)
     ];
   }
 

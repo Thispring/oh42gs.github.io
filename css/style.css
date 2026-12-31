@@ -59,10 +59,10 @@ body[data-page="project"] .select { margin-top: 60px; }
 
 /* 동전 */
 .coin { position: absolute; z-index: 1; padding: 0; background: none; border: 0; cursor: pointer; animation: float 3.2s ease-in-out infinite; }
-.coin .art { width: 100%; animation: spin 2.4s linear infinite; }
+.coin .sprite { display: block; width: 100%; aspect-ratio: 1; background-repeat: no-repeat; image-rendering: pixelated; animation-name: glint; animation-iteration-count: infinite; }
 .coin.got { visibility: hidden; }
 @keyframes float { 50% { translate: 0 -12px; } }
-@keyframes spin { 0%, 100% { scale: 1 1; } 25%, 75% { scale: .55 1; } 50% { scale: .15 1; } }
+@keyframes glint { from { background-position: 0 0; } to { background-position: 100% 0; } }
 
 /* 구성: 왼쪽 메뉴 + 오른쪽 본문 */
 .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -171,7 +171,7 @@ footer { text-align: center; padding-top: 40px; font: 12px var(--pixel); color: 
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .coin, .coin .art, .blink { animation: none; }
+  .coin, .coin .sprite, .blink { animation: none; }
   .card { transition: none; }
 }
 #hearts rect { fill: var(--heart) !important; }
