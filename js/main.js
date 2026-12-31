@@ -210,6 +210,30 @@
   }
 
   /* ---------- 창과 링크 ---------- */
+  // 창을 옛 게임 화면처럼 몇 칸씩 끊어서 접고 폅니다. 접히는 끝에는 노란 줄이 따라갑니다.
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function fold(node, folded) {
+    var body = node.lastChild;
+    var from = node.classList.contains("folded") ? 0 : body.getBoundingClientRect().height; // 움직이는 중이면 그 높이에서 이어집니다.
+    if (body.moving) body.moving.cancel();
+    node.classList.remove("folded", "folding");
+    if (still.matches || !body.animate) { node.classList.toggle("folded", folded); return; }
+
+    var css = getComputedStyle(body);
+    var open = { height: body.getBoundingClientRect().height + "px", paddingTop: css.paddingTop, paddingBottom: css.paddingBottom, marginBottom: css.marginBottom };
+    var shut = { height: "0px", paddingTop: "0px", paddingBottom: "0px", marginBottom: "0px" };
+    var start = from ? Object.assign({}, open, { height: from + "px" }) : shut;
+
+    node.classList.add("folding");
+    var moving = body.moving = body.animate([start, folded ? shut : open], { duration: 240, easing: "steps(6, jump-end)", fill: "forwards" });
+    moving.onfinish = function () {
+      node.classList.remove("folding");
+      node.classList.toggle("folded", folded);
+      moving.cancel();
+      body.moving = null;
+    };
+  }
+
   // id가 있는 창은 ∨ 를 눌러 접고, ∧ 로 다시 펼칩니다. 프로젝트 카드(id 없음)에는 버튼이 없습니다.
   function win(id, title, tone, body) {
     var toggle = id ? el("button", { type: "button", class: "x", "aria-expanded": "true", "aria-label": title }) : null;
@@ -217,8 +241,9 @@
       el("header", null, el("h2", null, title), toggle),
       el("div", { class: "win-body" }, body));
     if (toggle) toggle.addEventListener("click", function () {
-      var folded = node.classList.toggle("folded");
+      var folded = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!folded));
+      fold(node, folded);
     });
     return node;
   }
