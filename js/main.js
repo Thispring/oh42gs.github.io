@@ -185,10 +185,25 @@
   }
   function period(p) { return p.start + " ~ " + (p.end || ui("ongoing")); }
   function tags(list) { return el("ul", { class: "tags" }, list.map(function (x) { return el("li", null, x); })); }
+  function picture(p, name) { return "img/" + p.id + "/" + name + ".jpg"; }
   function thumb(p) {
-    return el("span", { class: "thumb" }, p.youtube
-      ? el("img", { src: "https://i.ytimg.com/vi/" + p.youtube + "/hqdefault.jpg", alt: "" })
-      : art("pad"));
+    return el("span", { class: "thumb" }, el("img", { src: picture(p, "cover"), alt: "", loading: "lazy" }));
+  }
+  // 누르면 원본 크기로 새 창에서 열립니다.
+  function zoom(src, alt) {
+    return el("a", { class: "zoom", href: src, target: "_blank", rel: "noopener" }, el("img", { src: src, alt: alt, loading: "lazy" }));
+  }
+  function section(p, sec, i) {
+    var table = sec.table && t(sec.table);
+    var caption = sec.caption && t(sec.caption);
+    return win("section-" + i, t(sec.title), ["white", "grey"][i % 2], [
+      t(sec.text).map(function (line) { return line.indexOf("## ") === 0 ? el("h4", null, line.slice(3)) : el("p", null, line); }),
+      sec.image ? el("figure", null, zoom(sec.image, caption), el("figcaption", null, caption)) : null,
+      table ? el("figure", { class: "table" }, el("table", null, el("tbody", null, table.map(function (row, r) {
+        return el("tr", null, row.map(function (cell, c) { return el(r === 0 || c === 0 ? "th" : "td", null, cell); }));
+      }))), el("figcaption", null, caption)) : null,
+      sec.links ? el("div", { class: "buttons" }, sec.links.map(function (l) { return btn(l.label + " ↗", l.url, true); })) : null
+    ]);
   }
   function embed(id, name) {
     return el("div", { class: "frame" }, el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + id, title: name,
@@ -280,7 +295,7 @@
     return [
       win("overview", p.title, "white", [
         back,
-        p.youtube ? embed(p.youtube, ui("video")) : el("span", { class: "thumb" }, art("pad"), el("em", null, ui("imageTbd"))),
+        el("img", { class: "cover", src: picture(p, "cover"), alt: p.title }),
         el("dl", { class: "facts" }, facts.map(function (f) { return el("div", null, el("dt", null, ui(f[0])), el("dd", null, f[1])); })),
         el("h3", null, ui("overview")),
         t(p.overview).map(function (line) { return el("p", null, line); }),
@@ -288,11 +303,13 @@
           return btn((l.label === "source" ? ui("source") : l.label) + " ↗", l.url, true);
         }))
       ]),
+      p.youtube ? win("video", ui("video"), "dark", embed(p.youtube, p.title + " · " + ui("video"))) : null,
+      (p.sections || []).map(function (sec, i) { return section(p, sec, i); }),
       win("role", ui("role"), "yellow", el("p", p.role ? null : { class: "todo" }, p.role ? t(p.role) : ui("tbd"))),
       win("impl", ui("impl"), "grey", el("p", { class: "todo" }, ui("tbd"))),
       win("trouble", ui("trouble"), "dark", el("p", { class: "todo" }, ui("troubleTbd"))),
-      win("shots", ui("shots"), "white", el("div", { class: "shots" }, [1, 2, 3].map(function () {
-        return el("span", { class: "thumb" }, art("pad"), el("em", null, ui("imageTbd")));
+      win("shots", ui("shots"), "white", el("div", { class: "shots" }, Array.from({ length: p.shots }, function (_, n) {
+        return zoom(picture(p, "shot-" + String(n + 1).padStart(2, "0")), p.title + " " + ui("shots") + " " + (n + 1));
       }))),
       el("div", { class: "pager" },
         prev ? btn("◀ " + prev.title, href("project.html?id=" + prev.id)) : el("span"),
@@ -316,7 +333,7 @@
   function fill(selector, nodes) {
     var target = $(selector);
     target.textContent = "";
-    nodes.forEach(function (n) { target.appendChild(n); });
+    nodes.flat().forEach(function (n) { if (n) target.appendChild(n); });
   }
 
   function render() {

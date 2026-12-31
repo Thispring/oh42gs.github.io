@@ -67,7 +67,7 @@ body[data-page="project"] .select { margin-top: 60px; }
 /* 구성: 왼쪽 메뉴 + 오른쪽 본문 */
 .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; align-items: start; }
 #sidebar { position: sticky; top: 76px; display: grid; gap: 22px; max-height: calc(100vh - 92px); overflow: auto; padding: 0 8px 8px 0; }
-#content { display: grid; gap: 32px; min-width: 0; }
+#content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; min-width: 0; }
 
 /* 창 */
 .win { display: flex; flex-direction: column; border: 1px solid var(--white); background: var(--bg); color: var(--white); box-shadow: 8px 8px 0 #0006; }
@@ -141,14 +141,22 @@ body[data-page="project"] .select { margin-top: 60px; }
 .timeline ul { margin: 4px 0 0; padding-left: 18px; }
 
 /* 상세 페이지 */
-#overview .frame, #overview .thumb { margin-top: 16px; }
+#overview .cover { display: block; width: 100%; height: auto; margin-top: 16px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin: 16px 0; }
 .facts div { border: 1px solid var(--ink); padding: 6px 10px; }
 .facts dt { font: 12px var(--pixel); opacity: .65; }
 .facts dd { margin: 0; }
 .todo { border: 1px dashed currentColor; padding: 12px; text-align: center; opacity: .65; }
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-.shots .thumb .art { width: 56px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.zoom { display: block; background: var(--ink); border: 2px solid transparent; }
+.zoom:hover, .zoom:focus-visible { border-color: var(--yellow); }
+.zoom img { display: block; width: 100%; height: auto; }
+h4 { font: 14px/1.6 var(--pixel); margin: 18px 0 4px; }
+figure { margin: 16px 0 0; }
+figure.table { overflow-x: auto; }
+figure table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 13px; }
+figure th, figure td { border: 1px solid currentColor; padding: 6px 8px; text-align: center; }
+figcaption { font: 12px var(--pixel); text-align: center; opacity: .65; margin-top: 6px; }
 .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
 footer { text-align: center; padding-top: 40px; font: 12px var(--pixel); color: var(--muted); }

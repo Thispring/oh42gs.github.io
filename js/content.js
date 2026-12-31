@@ -1,4 +1,6 @@
 // 사이트의 모든 글은 이 파일에서 고칩니다. 언어가 필요한 곳은 { ko, en, ja } 로 씁니다.
+// 프로젝트 이미지는 img/<id>/ 에 cover.jpg 와 shot-01.jpg … 로 두고, shots 에 장수를 적습니다.
+// sections 의 글에서 "## " 로 시작하는 줄은 작은 제목이 됩니다.
 window.SITE = {
   profile: {
     name: { ko: "오기석", en: "OH GISEOK", ja: "オ・ギソク" },
@@ -98,6 +100,7 @@ window.SITE = {
         ko: "전체 기획, 멀티플레이 구현, 플레이어 컴포넌트 시스템 설계를 담당했습니다.",
         en: "Owned the overall game design, multiplayer implementation and the player component system.", ja: "ゲーム全体の企画、マルチプレイの実装、プレイヤーのコンポーネントシステムの設計を担当しました。"
       },
+      shots: 5,
       links: [{ label: "Steam", url: "https://store.steampowered.com/app/5398380/Robo_Dream_Party/" }]
     },
     {
@@ -116,6 +119,50 @@ window.SITE = {
         ko: ["OpenGameArt.org의 2026 Spring Game Jam 주제 “Fresh”에 맞춰 제작했습니다. DirectX 11을 이용한 자체 엔진으로 개발했습니다."],
         en: ["Made for the OpenGameArt.org Spring Game Jam 2026, themed “Fresh”, on a custom engine built with DirectX 11."], ja: ["OpenGameArt.org の 2026 Spring Game Jam のテーマ「Fresh」に合わせて制作しました。DirectX 11 を使った自作エンジンで開発しています。"]
       },
+      shots: 5,
+      youtube: "8-K1682pTak",
+      sections: [
+        {
+          title: {"ko": "게임 개요", "en": "Concept", "ja": "ゲーム概要"},
+          text: {
+            ko: [
+              "새로운 게임을 처음 마주했을 때의 설렘과 막막함을 기억하시나요? FreshMan은 바로 그 ‘생소함’을 테마로 기획된 플랫포머 게임입니다. 플레이어는 매 순간 변화하는 규칙 속에서 진정한 의미의 ‘신입생’이 되어 게임을 탐험하게 됩니다.",
+              "게임의 규칙을 텍스트나 강제적인 지시로 안내하지 않습니다. 대신 플레이어가 직접 움직이고 시도하며 규칙을 스스로 체득할 수 있도록 레벨 디자인에 담기도록 고민했습니다.",
+              "예상치 못한 순간 찾아오는 변화에 당황하지 마세요. 그 변화를 받아들이고 나만의 해답을 찾아내는 과정 자체가 FreshMan이 선사하는 가장 큰 재미니까요. 지금, 당신의 감각을 믿고 이 낯선 여정에 합류하세요.",
+            ],
+            en: [
+              "Remember the excitement, and the feeling of being lost, when you first meet a new game? Fresh Man is a platformer built around that unfamiliarity. The rules keep changing, and you explore the game as a true freshman.",
+              "The rules are never explained through text or forced instructions. Instead, I designed the levels so that players pick up the rules themselves by moving and experimenting.",
+              "Don't panic when something changes unexpectedly. Accepting the change and finding your own answer is the fun Fresh Man offers. Trust your instincts and join this unfamiliar journey.",
+            ],
+            ja: [
+              "初めてのゲームに向き合ったときの、ときめきと戸惑いを覚えていますか。FreshMan は、まさにその「不慣れさ」をテーマにしたプラットフォーマーです。プレイヤーは刻々と変わるルールの中で、本当の意味での「新入生」となってゲームを探索します。",
+              "ゲームのルールは、テキストや強制的な指示では説明しません。プレイヤー自身が動いて試しながらルールを身につけられるよう、レベルデザインに込めました。",
+              "思いがけない瞬間に訪れる変化に、慌てないでください。変化を受け入れ、自分なりの答えを見つける過程こそが、FreshMan の一番の楽しさです。自分の感覚を信じて、この不慣れな旅に参加してください。",
+            ],
+          },
+        },
+        {
+          title: {"ko": "기획 관련", "en": "Design notes", "ja": "企画について"},
+          text: {
+            ko: [
+              "Fresh Man은 게임 프로그래밍 학원 과정에서 그래픽 라이브러리를 활용해 게임 엔진을 제작하는 커리큘럼의 일환으로, 함께 개최된 온라인 게임잼에 출품하기 위해 기획·제작된 게임입니다.",
+              "게임잼은 약 1개월의 개발 기간이 주어졌으며, 주제는 ‘Fresh’였습니다. 이를 ‘모든 게이머는 새로운 게임의 신입생(Fresh Man)이다’라는 전체 콘셉트로 확장하고, 다시 ‘새로운 규칙을 배우는 플레이어’라는 아이디어로 구체화했습니다.",
+              "이 콘셉트를 게임 로직에 반영하여, 플레이어가 사망할 때마다 입력 키가 변경되는 기믹을 구현했습니다. 또한, 플레이어가 직접 행동을 통해 게임의 규칙을 학습할 수 있도록 강제적인 튜토리얼이나 텍스트 중심의 설명을 배제하고, 레벨 디자인을 통해 이를 자연스럽게 전달하고자 했습니다.",
+            ],
+            en: [
+              "Fresh Man was made for an online game jam that ran alongside a game programming academy course, where we built a game engine on a graphics library.",
+              "The jam allowed about a month, with the theme “Fresh”. I expanded it into “every gamer is a freshman in a new game”, then narrowed it to a player who is learning new rules.",
+              "To put that into the game logic, the input keys change every time the player dies. I also left out forced tutorials and text-heavy explanations, and let the level design teach the rules through the player's own actions.",
+            ],
+            ja: [
+              "Fresh Man は、ゲームプログラミングスクールでグラフィックライブラリを使ってゲームエンジンを作るカリキュラムの一環として、同時に開催されたオンラインゲームジャムに出品するために企画・制作したゲームです。",
+              "ゲームジャムの開発期間は約1か月で、テーマは「Fresh」でした。これを「すべてのゲーマーは新しいゲームの新入生（Fresh Man）である」という全体コンセプトに広げ、さらに「新しいルールを学ぶプレイヤー」というアイデアに具体化しました。",
+              "このコンセプトをゲームロジックに反映し、プレイヤーが死ぬたびに入力キーが変わるギミックを実装しました。また、強制的なチュートリアルやテキスト中心の説明は省き、プレイヤー自身の行動を通してルールを学べるよう、レベルデザインで自然に伝えることを目指しました。",
+            ],
+          },
+        }
+      ],
       links: [
         { label: "itch.io (Windows)", url: "https://thispring.itch.io/fresh-man" },
         { label: "source", url: "https://github.com/Thispring/Fresh_Man" }
@@ -138,6 +185,8 @@ window.SITE = {
         ko: ["제1회 NC AI ‘VARCO 3D’를 활용한 게임 제작 공모전 출품작입니다. 그래픽 팀원 3명이 만든 에셋을 프로젝트에 반영할 수 있도록 작업 흐름을 설계했습니다."],
         en: ["Entry for the 1st NC AI ‘VARCO 3D’ game contest. I designed the workflow that brought assets from three artists into the project."], ja: ["第1回 NC AI「VARCO 3D」を活用したゲーム制作コンテストの出品作です。グラフィック担当3人が作ったアセットをプロジェクトに反映できるよう、作業の流れを設計しました。"]
       },
+      shots: 10,
+      youtube: "Flv2JUqmpLE",
       links: [
         { label: "Windows", url: "https://drive.google.com/file/d/1VdHJm5ZFoXLx-FKhUd7o9kDCNno-rHhl/view?usp=drive_link" },
         { label: "macOS", url: "https://drive.google.com/file/d/1Au9_S1u2VYu-R0du6c2_p5_7zrxpcQBt/view?usp=drive_link" },
@@ -157,6 +206,83 @@ window.SITE = {
         ko: ["기계군대의 공격을 막아야 하는 건슈팅 + 디펜스 게임입니다. 엄폐 시스템, 상성 시스템, 아이템, 상점을 통해 다양한 플레이를 할 수 있습니다."],
         en: ["A gun-shooting defense game against a machine army, with cover, type matchups, items and a shop."], ja: ["機械の軍勢の攻撃を防ぐ、ガンシューティング + ディフェンスゲームです。遮蔽システム、相性システム、アイテム、ショップによって、さまざまな遊び方ができます。"]
       },
+      shots: 6,
+      youtube: "LIh10WImKrg",
+      sections: [
+        {
+          title: {"ko": "게임 시스템", "en": "Game systems", "ja": "ゲームシステム"},
+          text: {
+            ko: [
+              "‘Cord: Marigold‘는 3인칭 시점으로 진행되는 건슈팅, 디펜스 장르의 게임입니다. 게임에서 설정한 스테이지까지 기지 혹은 플레이어의 체력이 0 이상이면 승리하며, 0 이하면 패배하게 됩니다. 승리 시 점수를 기록할 수 있습니다.",
+              "플레이어가 사용하는 총기 3종류와 등장하는 Enemy를 3종류로 설정하고, 타입별로 강한 공격이 들어가는 상성 시스템을 추가해, 플레이어가 다양한 무기를 활용할 수 있도록 설계했습니다.",
+              "게임의 스테이지는 해당 스테이지에 지정된 소환되는 모든 Enemy를 제거해야 클리어가 됩니다.",
+              "스테이지가 끝나면, 상점 UI를 띄워 업그레이드할 수 있는 캔버스가 활성화되며, 상점 시스템을 이용할 수 있습니다.",
+              "코인은 Enemy 처치 시 획득할 수 있으며, 타입별로 획득량이 다르게 설정되어 있습니다.",
+              "플레이어는 메인화면에서 점수를 볼 수 있으며, 랭킹을 점수별로 세움으로 플레이어 간 경쟁을 유도합니다.",
+            ],
+            en: [
+              "Cord: Marigold is a third-person gun shooter and defense game. You win if the base or the player still has health at the target stage, and lose if it reaches zero. A win records your score.",
+              "There are three guns and three enemy types, with a matchup system where each type takes heavy damage from a particular weapon, so players are encouraged to use all of them.",
+              "A stage is cleared once every enemy assigned to it has been spawned and defeated.",
+              "Between stages a shop screen opens, where you can buy upgrades.",
+              "Defeating enemies earns coins, and each type drops a different amount.",
+              "Scores are shown on the main menu and ranked, to encourage competition between players.",
+            ],
+            ja: [
+              "「Cord: Marigold」は、三人称視点で進むガンシューティング・ディフェンスゲームです。設定されたステージまで拠点またはプレイヤーの体力が残っていれば勝利、0以下になると敗北です。勝利するとスコアを記録できます。",
+              "プレイヤーが使う銃を3種類、登場する敵を3種類とし、タイプごとに大きなダメージが入る相性システムを加えて、さまざまな武器を使い分けられるように設計しました。",
+              "ステージは、そのステージに指定されて出現する敵をすべて倒すとクリアになります。",
+              "ステージが終わるとショップ画面が開き、アップグレードを購入できます。",
+              "コインは敵を倒すと手に入り、タイプごとに獲得量が異なります。",
+              "スコアはメイン画面で確認でき、順位を付けることでプレイヤー同士の競争を促します。",
+            ],
+          },
+        },
+        {
+          title: {"ko": "게임 그래픽 콘셉", "en": "Visual concept", "ja": "グラフィックコンセプト"},
+          text: {
+            ko: [
+              "## 캐릭터 디자인 콘셉트",
+              "플레이어 캐릭터는 레지스탕스에 활동 중인 배경을 가지고 있으므로, 역사에 존재했었던 저항 조직인 레지스탕스의 이미지를 참고했습니다. 프랑스 레지스탕스가 유명하므로 차별점을 주고자 동유럽 레지스탕스에서 이미지와 성격을 참고했습니다. 동유럽 레지스탕스의 특징은 역사적으로 주변 강대국에 의해 어려움에 부닥쳤지만, 적극적인 저항 활동으로 역경을 이겨냈다는 점이 있습니다. 이를 활용해 캐릭터 성격 역시 열세에도 불구하고 어려움에 맞닥뜨린다는 강인한 성격을 지니고 있습니다.",
+              "## 크리쳐 디자인 콘셉트",
+              "플레이어가 상대해야 하는 적은 인공지능과 기계공학으로 막대한 부를 축적한 초거대기업이라는 세계관 설정을 통해, 실제 게임에서 상대해야 하는 크리쳐의 디자인을 기계로 이루어진 로봇 디자인을 메인 콘셉트로 설정했습니다. 또한, 게임의 난이도 설정을 고려한 크리쳐 생성 개수와 상성 시스템을 고려한 총 3가지 디자인이 필요하기에 서로 다른 디자인 콘셉트를 가지고 있습니다.",
+              "## 배경 디자인 콘셉트",
+              "게임 세계관으로는 레지스탕스가 기업군대의 눈을 피해 황무지에 건설했던 기지입니다. 해당 기지에서 레지스탕스가 활동 중 게임의 목표인 ‘비밀 무기 상자’를 제작하게 되지만, 이로 인해 기업군대에 공격을 받아, 게임을 하는 시점에는 이미 폐허가 돼버린 상태입니다. 기지는 빠르고, 단단하게 건설할 수 있는 철근 콘크리트로 지어졌다는 콘셉트를 가지고 있습니다. 게임에서는 철근 콘크리트의 잔해로 이루어진 기둥과 엄폐물을 활용해 플레이어가 숨을 수 있는 공간으로 활용합니다.",
+            ],
+            en: [
+              "## Character design",
+              "The player character belongs to a resistance movement, so I drew on the image of historical resistance groups. The French Resistance is the best known, so to set the game apart I referred to Eastern European resistance movements for the look and personality. They suffered under neighbouring great powers but overcame adversity through active resistance. The character shares that toughness, facing hardship despite being outmatched.",
+              "## Creature design",
+              "In the setting, the enemy is a megacorporation that made a vast fortune from AI and mechanical engineering, so the creatures are mechanical robots. The number spawned for difficulty balancing and the matchup system called for three designs, each with its own concept.",
+              "## Environment design",
+              "The setting is a base the resistance built in the wasteland, hidden from the corporate army. While working there they build the “secret weapon crate”, the object of the game, which draws an attack, so the base is already in ruins when play begins. It was built from reinforced concrete, which is quick and sturdy to build with. In the game, pillars and cover made of its rubble give the player places to hide.",
+            ],
+            ja: [
+              "## キャラクターデザイン",
+              "プレイヤーキャラクターはレジスタンスで活動しているという背景があるため、歴史上に存在した抵抗組織のイメージを参考にしました。フランスのレジスタンスが有名なので、違いを出すために東ヨーロッパのレジスタンスからイメージと性格を参考にしました。東ヨーロッパのレジスタンスは、周辺の大国によって苦境に立たされながらも、積極的な抵抗活動で逆境を乗り越えたという特徴があります。これを活かし、キャラクターも劣勢にかかわらず困難に立ち向かう、たくましい性格にしています。",
+              "## クリーチャーデザイン",
+              "プレイヤーの敵は、人工知能と機械工学で莫大な富を築いた超巨大企業という世界観に基づき、機械でできたロボットをメインコンセプトにしました。また、難易度を考えた出現数と相性システムのために3種類のデザインが必要で、それぞれ異なるコンセプトを持っています。",
+              "## 背景デザイン",
+              "舞台は、レジスタンスが企業軍の目を避けて荒野に建てた拠点です。そこで活動するうちに、ゲームの目標である「秘密兵器の箱」を作ることになりますが、そのために企業軍の攻撃を受け、プレイ時点ではすでに廃墟になっています。拠点は、素早く頑丈に建てられる鉄筋コンクリート造りという設定です。ゲームでは、鉄筋コンクリートの残骸でできた柱や遮蔽物を、プレイヤーが隠れる場所として使います。",
+            ],
+          },
+        },
+        {
+          title: {"ko": "기획서", "en": "Design document", "ja": "企画書"},
+          text: {
+            ko: [
+              "용량 초과로 인해 기획서 파일 구글드라이브 링크를 업로드합니다.",
+            ],
+            en: [
+              "The design document is too large to attach, so it is shared through Google Drive (written in Korean).",
+            ],
+            ja: [
+              "企画書はファイルが大きいため、Google ドライブのリンクで公開しています（韓国語）。",
+            ],
+          },
+          links: [{"label": "PDF", "url": "https://drive.google.com/file/d/10wWXUbtniexALHGZ-Za95xQs580VtEfX/view?usp=drive_link"}, {"label": "DOCX", "url": "https://docs.google.com/document/d/1lrxzt5WXKMmYQoADG29esS2Nv2Rck3OJ/edit?usp=drive_link"}],
+        }
+      ],
       links: [
         { label: "Windows", url: "https://drive.google.com/file/d/19D6CXySd6lN7rgg42rRtS_mboQrVkVyU/view?usp=drive_link" },
         { label: "macOS", url: "https://drive.google.com/file/d/1VpC8uMO6C5oWmSdndyjzkfCf9CmK16RZ/view?usp=drive_link" },
@@ -176,6 +302,53 @@ window.SITE = {
         ko: ["저주받은 장난감 공장에서 제한 시간 내에 관리 로봇의 공격을 피해 탈출해야 하는 3D 플랫포머 게임입니다."],
         en: ["Escape a cursed toy factory before time runs out while dodging the maintenance robots."], ja: ["呪われたおもちゃ工場で、管理ロボットの攻撃を避けながら、制限時間内に脱出する3Dプラットフォーマーです。"]
       },
+      shots: 7,
+      youtube: "aMAQvpVFlr4",
+      sections: [
+        {
+          title: {"ko": "게임 시스템", "en": "Game systems", "ja": "ゲームシステム"},
+          text: {
+            ko: [
+              "플레이어는 5분 내에 월드 맵의 오른쪽 끝 지점까지 도달해야 게임에서 승리합니다.",
+              "이 과정에서 밀어서 이동할 수 있는 오브젝트를 활용해 길을 만들거나, 은신처로 활용할 수 있습니다.",
+              "적의 모든 공격은 붉은색 라이트로 표현되며, 해당 라이트에 닿을 경우 사망 판정이 적용되어 가장 가까운 세이브 포인트에서 부활하게 됩니다.",
+            ],
+            en: [
+              "You win by reaching the far right end of the world map within five minutes.",
+              "Along the way, objects you can push around can be used to build a path or to hide behind.",
+              "Every enemy attack is shown as red light. Touching it kills you, and you respawn at the nearest save point.",
+            ],
+            ja: [
+              "5分以内にワールドマップの右端までたどり着くと勝利です。",
+              "途中では、押して動かせるオブジェクトを使って道を作ったり、隠れ場所にしたりできます。",
+              "敵の攻撃はすべて赤いライトで表現され、そのライトに触れると死亡判定となり、最も近いセーブポイントで復活します。",
+            ],
+          },
+        },
+        {
+          title: {"ko": "게임 그래픽 콘셉트", "en": "Visual concept", "ja": "グラフィックコンセプト"},
+          text: {
+            ko: [
+              "‘인형’과 ‘장난감’이라는 친숙하고 안전한 이미지에 섬뜩한 분위기를 더해, 아이러니한 공포를 테마로 삼아 콘셉트를 기획했습니다.",
+              "배경은 저주받은 장난감 공장을 중심으로 설정하였으며, 폭주한 인형들로 인해 사람 없이 로봇만 남아 공장을 관리하고, 로봇이 저주받은 인형들을 폐기하는 세계관입니다.",
+              "게임 월드 맵은 공장의 봉제 작업대인 미싱 테이블을 배경으로, 그 위에 장난감 더미가 무질서하게 쌓여 있는 이미지로 구성되어 있습니다.",
+              "플레이어 캐릭터는 이 장난감 더미 속에서 깨어난 저주받은 인형이라는 설정을 갖고 있습니다.",
+            ],
+            en: [
+              "The concept is ironic horror: an eerie mood laid over the familiar, safe image of dolls and toys.",
+              "The setting is a cursed toy factory. After the dolls ran wild, no people remain, only robots that run the factory and dispose of the cursed dolls.",
+              "The world map is a sewing table in the factory, with toys piled on it in disorder.",
+              "The player character is a cursed doll that has woken up inside this heap of toys.",
+            ],
+            ja: [
+              "「人形」と「おもちゃ」という親しみやすく安全なイメージに不気味な雰囲気を加え、皮肉な恐怖をテーマにコンセプトを企画しました。",
+              "舞台は呪われたおもちゃ工場です。人形が暴走したために人はいなくなり、残ったロボットが工場を管理して、呪われた人形を廃棄しているという世界観です。",
+              "ワールドマップは工場の縫製作業台であるミシンテーブルを背景に、その上におもちゃの山が雑然と積まれた様子で構成しています。",
+              "プレイヤーキャラクターは、このおもちゃの山の中で目覚めた呪われた人形という設定です。",
+            ],
+          },
+        }
+      ],
       links: [
         { label: "Windows", url: "https://drive.google.com/file/d/19dEpyFZtkxwR7povUbqtlJ0VQR-Dc787/view?usp=sharing" },
         { label: "macOS", url: "https://drive.google.com/file/d/1YgbZ_0cqSjRkVH5SivMYDDFPsDBWPGR3/view?usp=drive_link" },
@@ -195,6 +368,96 @@ window.SITE = {
         ko: ["3개의 족보 카드를 만들어 상대와 대결합니다. 더 높은 족보를 만드는 것과 족보 카드의 배치가 승패를 가릅니다."],
         en: ["Build three poker hands and face your opponent. Both the strength of each hand and where you place it decide the match."], ja: ["3つの役を作って相手と対戦します。より強い役を作ることと、役の配置が勝敗を分けます。"]
       },
+      shots: 9,
+      youtube: "RJ1uljOHJCw",
+      sections: [
+        {
+          title: {"ko": "게임 시스템", "en": "Game systems", "ja": "ゲームシステム"},
+          text: {
+            ko: [
+              "TOSPADA는 1대1로 진행되는 카드 게임입니다. 각 플레이어는 52장의 포커 카드 덱에서 무작위로 9장의 카드를 배분받습니다.",
+              "플레이어는 이 중 5장을 선택해 포커 족보를 구성하고, 해당 족보에 따라 유닛 카드를 획득합니다. 선택한 5장은 소모되며, 이후 전체 덱에서 새로운 카드 5장을 무작위로 다시 받습니다.",
+              "이 과정을 통해 유닛 카드가 총 3장 만들어지면, 상대 유닛과 겨루는 전투 단계로 진입하게 됩니다.",
+              "전투는 필드에 배치된 유닛 카드끼리 공격력을 비교하는 방식으로 진행되며, 공격력이 높은 쪽이 승리합니다. 공격력이 같을 경우 무승부로 처리됩니다.",
+              "플레이어는 유닛 카드를 3개의 전투 필드에 원하는 순서로 배치할 수 있으며, 전투가 시작되면 각 카드가 공개되고, 순서에 따라 전투가 자동으로 진행됩니다.",
+              "세 전투 중 2회 이상 승리한 플레이어가 해당 라운드에서 승리하며, 상대의 체력을 1 감소시킵니다.",
+              "전투가 종료되면 다시 유닛 생성 단계로 돌아가며, 어느 한쪽의 체력이 0이 될 때까지 게임이 반복됩니다.",
+              "유닛 카드는 동아시아권에서 사용하는 포커 족보 중 ‘백 스트레이트’를 제외한 11가지 족보를 사용합니다. 등장 확률이 높을수록 낮은 공격력을, 희귀할수록 높은 공격력을 가집니다.",
+              "또한, 동일한 족보 내에서도 족보를 구성하는 최고 숫자에 따라 공격력이 세분화됩니다. 공격력은 다음과 같이 설정되어 있습니다.",
+              "2 < 3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < K < Q < A",
+              "문양만으로 구성되는 족보에도 문양에 따라 공격력이 세분화됩니다. 서양식 우열 규칙을 따라 ‘클로버 < 다이아몬드 < 하트 < 스페이드’ 순으로 공격력이 높습니다.",
+            ],
+            en: [
+              "TOSPADA is a one-on-one card game. Each player is dealt 9 random cards from a 52-card poker deck.",
+              "You pick 5 of them to make a poker hand and receive a unit card according to that hand. The 5 cards are used up, and you draw 5 new random cards from the deck.",
+              "Once you have made 3 unit cards this way, the battle phase against your opponent's units begins.",
+              "Battles compare the attack power of the unit cards on the field, and the higher one wins. Equal power is a draw.",
+              "You place your unit cards on the 3 battle fields in any order. When battle starts the cards are revealed and the fights play out automatically in order.",
+              "Whoever wins at least 2 of the 3 fights takes the round and lowers the opponent's health by 1.",
+              "The game then returns to unit creation and repeats until one side's health reaches 0.",
+              "Unit cards use 11 of the poker hands played in East Asia, excluding the “back straight”. Common hands have low attack power and rare hands have high attack power.",
+              "Within the same hand, attack power is further ranked by its highest number, as follows.",
+              "2 < 3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < K < Q < A",
+              "Hands made only of suits are ranked by suit, following the Western order: clubs < diamonds < hearts < spades.",
+            ],
+            ja: [
+              "TOSPADA は1対1で対戦するカードゲームです。各プレイヤーには、52枚のポーカーデッキから9枚のカードがランダムに配られます。",
+              "その中から5枚を選んでポーカーの役を作り、役に応じたユニットカードを獲得します。選んだ5枚は消費され、デッキから新しいカード5枚をランダムに受け取ります。",
+              "こうしてユニットカードが3枚そろうと、相手のユニットと戦う戦闘フェーズに入ります。",
+              "戦闘はフィールドに配置したユニットカードの攻撃力を比べ、高い方が勝ちます。攻撃力が同じ場合は引き分けです。",
+              "ユニットカードは3つの戦闘フィールドに好きな順番で配置できます。戦闘が始まるとカードが公開され、順番に自動で戦闘が進みます。",
+              "3回の戦闘のうち2回以上勝ったプレイヤーがそのラウンドの勝者となり、相手の体力を1減らします。",
+              "戦闘が終わるとユニット作成フェーズに戻り、どちらかの体力が0になるまで繰り返します。",
+              "ユニットカードには、東アジアで使われるポーカーの役のうち「バックストレート」を除く11種類を使います。出やすい役ほど攻撃力が低く、珍しい役ほど高くなります。",
+              "また、同じ役でも、役を構成する最も大きい数字によって攻撃力が細かく分かれます。攻撃力は次の順です。",
+              "2 < 3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < K < Q < A",
+              "スートだけで決まる役は、スートによって攻撃力が分かれます。西洋式の序列に従い、「クラブ < ダイヤ < ハート < スペード」の順に高くなります。",
+            ],
+          },
+          image: "img/tospada/poker.jpg",
+          caption: {"ko": "TOSPADA 족보 이미지", "en": "TOSPADA hand chart", "ja": "TOSPADA の役一覧"},
+        },
+        {
+          title: {"ko": "게임 그래픽 콘셉트", "en": "Visual concept", "ja": "グラフィックコンセプト"},
+          text: {
+            ko: [
+              "메인 그래픽 콘셉트는 현실의 플레잉 카드와 포커가 가진 사행성 이미지와 과거 유럽풍의 분위기를 벗어나는 방향으로 설정하였습니다.",
+              "시대적 배경은 과거가 아닌 미래, 즉 SF로 재해석하여 전체 테마를 구성했고, 이에 따라 게임에 사용되는 플레잉 카드를 디자인했습니다.",
+              "또한 족보로 구성된 유닛 카드에는 아기자기한 SD 캐릭터를 활용하여 사행성의 이미지를 줄이고, 캐릭터성을 강조한 카드 게임으로 기획하였습니다.",
+              "디자인 배경 콘셉트는 먼 미래, 지구의 모든 생명체가 멸망한 후 신비한 힘에 의해 신인류가 탄생하는 세계관입니다.",
+              "신인류는 인간형과 수인형으로 구성되어 있으며, 이들이 문명을 재건하는 과정에서 구인류의 포커 카드를 유물로 발견하게 됩니다.",
+              "그들은 이 문양을 신성시하게 되었고, 각 문양을 상징하는 국가가 형성되었다는 설정을 바탕으로 세계관을 구축하였습니다.",
+              "게임 캐릭터 콘셉트는 크게 비문양 캐릭터와 문양 캐릭터로 나뉩니다.",
+              "비문양 캐릭터는 용병을 모티브로 하였으며, 족보가 약할수록 총기나 근접 무기를 사용하고, 족보가 강할수록 과학기술이나 마법을 사용하는 설정입니다.",
+              "문양 캐릭터는 각 플레잉 카드 문양의 상징성과 의미를 반영하여 디자인하였습니다.",
+            ],
+            en: [
+              "The main visual concept moves away from the gambling image of real playing cards and poker, and from their old European mood.",
+              "The setting is reinterpreted as the future rather than the past, as science fiction, and the playing cards used in the game were designed to match.",
+              "Unit cards use cute super-deformed characters to soften the gambling image and make it a character-driven card game.",
+              "In the backstory, all life on Earth has perished in the distant future, and a new humanity is born through a mysterious power.",
+              "The new humans are both human and beast-folk. While rebuilding civilisation they discover the old humanity's poker cards as relics.",
+              "They came to hold the suits sacred, and a nation formed around each suit. The world is built on this premise.",
+              "Characters fall into two groups: non-suit characters and suit characters.",
+              "Non-suit characters are based on mercenaries. Weaker hands use guns or melee weapons, and stronger hands use technology or magic.",
+              "Suit characters are designed around the symbolism and meaning of each suit.",
+            ],
+            ja: [
+              "メインのグラフィックコンセプトは、現実のトランプやポーカーが持つ賭博のイメージと、昔のヨーロッパ風の雰囲気から離れる方向にしました。",
+              "時代背景は過去ではなく未来、つまりSFとして解釈し直して全体のテーマを構成し、ゲームで使うトランプもそれに合わせてデザインしました。",
+              "役で作られるユニットカードにはかわいいSDキャラクターを使い、賭博のイメージを抑えて、キャラクター性を打ち出したカードゲームとして企画しました。",
+              "背景設定は、遠い未来に地球のすべての生命が滅びた後、不思議な力によって新人類が誕生するという世界観です。",
+              "新人類は人間型と獣人型からなり、文明を再建する中で、旧人類のポーカーカードを遺物として発見します。",
+              "彼らはそのスートを神聖なものと考え、各スートを象徴する国が生まれた、という設定で世界観を作りました。",
+              "キャラクターは大きく、スートを持たないキャラクターとスートのキャラクターに分かれます。",
+              "スートを持たないキャラクターは傭兵がモチーフで、役が弱いほど銃や近接武器を使い、役が強いほど科学技術や魔法を使う設定です。",
+              "スートのキャラクターは、各スートの象徴性と意味を反映してデザインしました。",
+            ],
+          },
+          table: {"ko": [["", "클로버", "다이아", "하트", "스페이드"], ["의미 및 상징", "지식", "재물", "사랑, 믿음", "죽음"], ["디자인 콘셉트", "신앙에 대한 탐구", "상인, 부", "광신도", "괴생명체, 파괴"]], "en": [["", "Clubs", "Diamonds", "Hearts", "Spades"], ["Meaning", "Knowledge", "Wealth", "Love, faith", "Death"], ["Design concept", "Inquiry into faith", "Merchants, riches", "Fanatics", "Monsters, destruction"]], "ja": [["", "クラブ", "ダイヤ", "ハート", "スペード"], ["意味・象徴", "知識", "財産", "愛、信仰", "死"], ["デザインコンセプト", "信仰の探究", "商人、富", "狂信者", "異形の生物、破壊"]]},
+          caption: {"ko": "문양 별 캐릭터 디자인 콘셉트", "en": "Character design concept by suit", "ja": "スート別キャラクターデザインコンセプト"},
+        }
+      ],
       links: [
         { label: "Windows", url: "https://drive.google.com/file/d/1zvfu38_7ixoJsuSYehwvt26DPWS3q7uM/view?usp=drive_link" },
         { label: "macOS", url: "https://drive.google.com/file/d/1fpbHJBM-X1aVQ4_rocC40X9PYiJJj0Vv/view?usp=drive_link" },
