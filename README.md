@@ -1,5 +1,5 @@
-# 오기석 · 게임 개발자
+# Oh Giseok · Game Developer
 
-### 🎮 [포트폴리오 사이트 바로가기](https://thispring.github.io/oh42gs.github.io/)
+### [Visit Portfolio Website](https://thispring.github.io/oh42gs.github.io/)
 
 한국어 · English · 日本語
